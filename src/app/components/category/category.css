@@ -1,0 +1,270 @@
+.category-section {
+  padding: 90px 40px;
+  text-align: center;
+  margin-top: -115px;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 0.8s ease;
+}
+h1{
+  font-family: "FSFont1";
+  font-size: 36px;
+  letter-spacing: .5px;
+  color: #103741;
+}
+.category-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+@font-face {
+  font-family: "FSFont1";
+  src: url("/fonts/VAG-Rounded-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+h4{
+  font-family: "FSFont2";
+}
+@font-face {
+  font-family: "FSFont2";
+  color: gray;
+  src: url("/fonts/VAGRounded-Thin.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+.subtitle {
+  font-family: "FSFont2";
+  font-size: 16px;
+  max-width: 700px;
+  margin: 14px auto 55px;
+  color: #6b7c85;
+  /* color: red; */
+}
+
+/* SLIDER WRAPPER */
+.slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* VIEWPORT (controls visible cards) */
+.viewport {
+  width: 100%;
+  max-width: calc(160px * 5 + 40px * 4);
+  overflow: hidden;
+}
+
+/* TRACK */
+.track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 40px;
+
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.track.no-transition {
+  transition: none;
+}
+
+/* CARD */
+.category-card {
+  min-width: 160px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.icon {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.icon img {
+  width: 70px;
+}
+
+.category-card h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2a37;
+}
+
+/* ARROWS */
+.nav {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: #1dc9a0;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.nav.left {
+  left: -22px;
+}
+
+.nav.right {
+  right: -22px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .viewport {
+    max-width: calc(160px * 3 + 40px * 2);
+  }
+}
+
+/* =========================================
+   IPAD (768px) – 2 CARDS IN SWIPE MODE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .category-section {
+    margin-top: -50px;
+    padding: 40px 0 60px;
+    text-align: center;
+  }
+
+  .category-section h1 {
+    font-size: 28px;
+    margin-bottom: 16px;
+    color: #103741;
+  }
+
+  .category-section .subtitle {
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 0 20px;
+    margin-bottom: 40px;
+  }
+
+  /* hide arrows completely */
+  .category-section .nav {
+    display: none !important;
+  }
+
+  /* wrapper behaves like flashsale */
+  .slider-wrapper {
+    padding: 0 16px;
+  }
+
+  /* viewport becomes swipe container */
+  .viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%; /* Overrides the desktop fixed width */
+  }
+
+  /* hide scrollbar */
+  .viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* disable transform-based sliding */
+  .track {
+    display: flex;
+    gap: 16px;
+    transform: none !important;
+  }
+
+  /* EXACTLY 2 CARDS FOR IPAD */
+  .category-card {
+    /* 100% minus 1 gap (16px) / 2 */
+    min-width: calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
+    flex: 0 0 calc((100% - 16px) / 2);
+
+    scroll-snap-align: start;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Large circular backgrounds for iPad view */
+  .category-card .icon {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    margin-bottom: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .category-card img {
+    width: 100px; /* Scaled perfectly for the 220px circle */
+    height: auto;
+  }
+
+  .category-card h4 {
+    font-size: 18px;
+    color: #103741;
+    font-weight: 700;
+  }
+}
+
+/* =========================================
+   MOBILE SWIPE MODE (1 CARD WIDE OVAL)
+   ========================================= */
+
+@media (max-width: 576px) {
+  
+  /* ONE CATEGORY CARD PER SCREEN */
+  .category-card {
+    min-width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+  }
+
+  /* Creates the wide oval background from your image */
+  .category-card .icon {
+    width: 320px;
+    height: 230px;
+    border-radius: 50%;
+  }
+
+  .category-card img {
+    width: 140px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+   ========================================= */
+
+@media (max-width: 480px) {
+
+  .category-section h1 {
+    font-size: 24px;
+  }
+
+  .category-card .icon {
+    width: 280px;
+    height: 210px;
+  }
+
+  .category-card img {
+    width: 120px;
+  }
+}

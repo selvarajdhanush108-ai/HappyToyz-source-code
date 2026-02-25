@@ -1,0 +1,70 @@
+<!-- MOBILE TOPBAR (HIDDEN ON DESKTOP) -->
+<div class="mobile-topbar">
+  Babymart Flash Discount: Starting at <span class="fw-bold" > 30% Off</span>
+</div>
+
+<nav class="navbar">
+  <div class="navbar-container">
+
+    <!-- LOGO -->
+    <div class="navbar-logo">
+      <img
+        src="https://html.onertheme.com/babymart/assets/img/logo.svg"
+        alt="Happy Toys"
+      />
+    </div>
+
+    <!-- SEARCH -->
+    <div class="navbar-search">
+
+      <!-- CATEGORY DROPDOWN -->
+      <div class="category-dropdown">
+        <button class="category-btn" type="button">
+          <span class="cat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="1" y="1" width="9" height="9" rx="2"/>
+              <rect x="14" y="1" width="9" height="9" rx="2"/>
+              <rect x="1" y="14" width="9" height="9" rx="2"/>
+              <rect x="14" y="14" width="9" height="9" rx="2"/>
+            </svg>
+          </span>
+
+          <!-- 🔥 Selected category -->
+          <span class="selected-category">
+            {{ selectedCategory }}
+          </span>
+
+          <i class="fa-solid fa-chevron-down caret"></i>
+        </button>
+
+        <ul class="category-menu">
+          <li class="heading">Categories</li>
+
+          <li
+            *ngFor="let cat of categories"
+            (click)="selectCategory(cat)"
+          >
+            {{ cat }}
+          </li>
+        </ul>
+      </div>
+
+      <!-- SEPARATOR -->
+      <span class="divider"></span>
+
+      <!-- INPUT -->
+      <input
+        type="text"
+        placeholder="Type your products.."
+        [(ngModel)]="searchText"
+      />
+
+      <!-- SEARCH ICON -->
+      <button class="search-btn" (click)="search()">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+    </div>
+
+  </div>
+</nav>

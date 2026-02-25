@@ -1,0 +1,115 @@
+/* ===============================
+   TOP BAR (BLUE HEADER)
+================================ */
+.top-bar {
+  font-family: "HeaderFont", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@media (max-width: 768px) {
+  /* Replace '.desktop-topbar' with the actual class name of your cyan top-bar */
+  .top-bar {
+    display: none !important;
+  }
+}
+.top-bar {
+  background: #0fb9b1;
+  color: #ffffff;
+  font-size: 14px;
+  
+  font-family: "HeaderFont";
+}
+
+.top-bar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LEFT CONTENT */
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ICON + TEXT */
+.top-item {
+  display: flex;              /* 🔥 NOT inline-flex */
+  align-items: center;
+  gap: 6px;
+  font-family: "HeaderFont";
+
+  font-weight: 400;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* ✅ FONT AWESOME ICON FIX */
+.top-item i {
+  display: flex;              /* 🔥 key fix */
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* DIVIDER */
+.divider {
+  opacity: 0.6;
+}
+
+/* OFFER TEXT → RIGHT */
+.top-bar-center {
+  margin-left: auto;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ===============================
+   MOBILE TOP BAR
+================================ */
+@media (max-width: 768px) {
+
+  .top-bar {
+    padding: 6px 12px;
+  }
+
+  .top-bar-container {
+    justify-content: center;
+  }
+
+  /* hide left info */
+  .top-bar-left {
+    display: none;
+  }
+
+  .top-bar-center {
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-bar-center {
+    font-size: 11px;
+  }
+}
+
+/* ===============================
+   HEADER FONT
+================================ */
+@font-face {
+  font-family: "HeaderFont";
+  src: url("/fonts/Exec-Corners-Extralight.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+

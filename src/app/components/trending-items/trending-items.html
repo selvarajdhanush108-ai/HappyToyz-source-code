@@ -1,0 +1,97 @@
+<section class="trending-section">
+  <!-- TOP CLOUD -->
+  <div class="cloud-divider cloud-top">
+    <div class="cloud-track">
+      <!-- FIRST LOOP -->
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+
+      <!-- SECOND LOOP (IDENTICAL) -->
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+    </div>
+  </div>
+  
+  <div class="trending-container">
+    <!-- HEADER -->
+    <div class="trending-header fade-up">
+      <h1><b>Trending Items</b></h1>
+
+      
+    </div>
+
+    <!-- CONTENT -->
+    <div class="trending-content">
+      <!-- LEFT PROMO -->
+      <div class="promo-banner fade-up">
+        <img
+          src="https://html.onertheme.com/babymart/assets/img/normal/ad1-1.png"
+          alt="Trending Banner"
+        />
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="product-grid" [class.filtering]="isFiltering()">
+        @for (product of filteredProducts(); track product.name; let i = $index) {
+          <div
+            class="product-card fade-up"
+            [style.transitionDelay]="(isFiltering() ? 0 : i * 80) + 'ms'">
+
+            @if (product.badge) {
+              <span class="badge">{{ product.badge }}</span>
+            }
+
+            <img [src]="product.img" alt="product" />
+
+            <h4>{{ product.name }}</h4>
+
+            <div class="price">
+              <span class="current">{{ product.price }}</span>
+              @if (product.oldPrice) {
+                <del>{{ product.oldPrice }}</del>
+              }
+            </div>
+
+            <!-- HOVER OVERLAY (BOTTOM PANEL) -->
+            <div class="price-wrapper">
+              <button class="view-btn">
+                <i class="fa-solid fa-circle-info"></i>
+                View Details
+              </button>
+            </div>
+
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="cloud-divider cloud-bottom">
+    <div class="cloud-track">
+      <!-- SAME STRUCTURE -->
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+      <img src="/Images/cloud.png" onerror="this.style.display='none'" />
+    </div>
+  </div>
+</section>

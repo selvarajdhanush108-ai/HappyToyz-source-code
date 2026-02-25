@@ -1,0 +1,202 @@
+/* SECTION */
+.banner3-section {
+  /* padding: 80px 40px; */
+  font-family: "TTFont1";
+  /* letter-spacing: 1px; */
+  max-width: 1320px;
+  padding: 0 32px;
+  margin: auto;
+  margin-top: -30px;
+}
+
+/* GRID */
+.banner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+@font-face {
+  font-family: "TTFont1";
+  src: url("/fonts/touros-pro.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* CARD */
+.banner-card {
+  position: relative;
+  height: 215px;
+  border-radius: 20px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* CONTENT */
+.content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: 35px;
+  color: #fff;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.banner3-section h3{
+  letter-spacing: .5px;
+}
+.content h3 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.content h3 span {
+  font-weight: 500;
+}
+
+.content p {
+  margin: 12px 0 18px;
+  font-size: 14px;
+}
+
+.btn {
+  width: fit-content;
+  padding: 10px 22px;
+  border-radius: 30px;
+  background: #fff;
+  color: #1dc9a0;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ============================= */
+/* PLUS → RECTANGLE OPEN EFFECT */
+/* ============================= */
+
+.hover-plus {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.25);
+  opacity: .5;
+  transition: all 1s ease;
+  z-index: 2;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+/* VERTICAL BAR (starts thin, opens wide) */
+.hover-plus.vertical {
+  width: 0;
+  height: 120%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* HORIZONTAL BAR (starts thin, opens tall) */
+.hover-plus.horizontal {
+  height: 0;
+  width: 120%;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+/* HOVER STATE → RECTANGLE FEEL */
+.banner-card:hover .hover-plus.vertical {
+  width: 100%;
+  opacity: .5;
+}
+
+.banner-card:hover .hover-plus.horizontal {
+  height: 100%;
+  opacity: .5;
+}
+
+/* OPTIONAL: slight image darken on hover */
+.banner-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.banner-card:hover::after {
+  opacity: 0;
+}
+
+/* =================================
+   RESPONSIVE LAYOUT
+================================= */
+@media (max-width: 992px) {
+  .banner-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .banner3-section h3{
+    letter-spacing: .5px;
+  }
+  .banner-card {
+    height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner3-section {
+    padding: 0 16px;
+    margin-top: -50px;
+    margin-bottom: 30px;
+  }
+  .banner3-section h3{
+    letter-spacing: .5px;
+  }
+  .banner-grid {
+    gap: 16px;
+  }
+
+  .banner-card {
+    height: auto;
+    min-height: 200px;
+    border-radius: 16px;
+    /* Anchors background image to the right so toys are never cropped out */
+    background-position: center right; 
+  }
+
+  .content {
+    padding: 24px 20px;
+    /* Constraints text area to the left side to avoid overlapping the toy image */
+    max-width: 60%; 
+    align-items: flex-start;
+  }
+
+  .content h3 {
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: 4px;
+  }
+
+  .content p {
+    font-size: 12px;
+    margin: 8px 0 16px;
+    line-height: 1.4;
+  }
+
+  .btn {
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a; /* Exact dark text color match from your image */
+  }
+}

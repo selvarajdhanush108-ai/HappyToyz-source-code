@@ -1,0 +1,463 @@
+/* =====================
+   BASE SECTION
+===================== */
+.trending-section {
+  position: relative;
+  background:#dff8f6;
+  padding: 100px 0 120px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  font-family: "TTFont1", sans-serif;
+}
+
+.trending-container {
+  max-width: 1220px;
+  margin: auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+
+/* =====================
+   CLOUD DIVIDERS
+===================== */
+.cloud-divider {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.cloud-top {
+  top: 50px;
+  transform: translateY(-100%);
+}
+
+.cloud-bottom {
+  bottom: 50px;
+  transform: translateY(100%) rotate(180deg);
+}
+
+@font-face {
+  font-family: "TTFont1";
+  src: url("/fonts/touros-pro.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1 {
+  font-family: "TTFont1", sans-serif;
+  font-size: 36px;
+}
+
+.cloud-track {
+  display: flex;
+  width: max-content;
+  animation: cloudScroll 28s linear infinite;
+}
+
+.cloud-track img {
+  height: 36px;
+  width: auto;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+@keyframes cloudScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* =====================
+   FADE UP ANIMATION
+===================== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================
+   HEADER & TABS
+===================== */
+.trending-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.trending-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2540;
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0px 28px;
+}
+
+.tabs li {
+  cursor: pointer;
+  font-family: "TTFont1", sans-serif;
+  font-size: 15px;
+  color: #666;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.tabs li:hover { color: #00bfa5; }
+.tabs li.active { color: #00bfa5; font-weight: 600; }
+
+.tabs li.active::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #00bfa5;
+}
+
+/* =====================
+   CONTENT LAYOUT
+===================== */
+.trending-content {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr; /* Increased banner width from 1.2fr */
+  gap: 30px;
+}
+
+.promo-banner {
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative; /* Keeps the absolute image contained */
+  height: 100%;
+}
+
+.promo-banner img {
+  position: absolute; /* Takes image out of flow to prevent it dictating grid height */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.promo-banner:hover img {
+  transform: scale(1.03);
+}
+
+/* =====================
+   PRODUCTS GRID
+===================== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+/* Added filtering exit animation classes */
+.product-grid.filtering .product-card {
+  opacity: 0 !important;
+  transform: scale(0.8) translateY(20px) !important;
+  transition: all 0.3s ease !important;
+}
+
+.product-card {
+  background: #fff;
+  height: 100%; /* Ensure all cards in a row stretch identically */
+  min-height: 270px;
+  width: 100%;
+  border-radius: 18px;
+  padding: 20px 16px 16px; /* Optimized padding */
+  position: relative;
+  overflow: hidden; /* Added to contain the hover overlay */
+  transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+  border: 1px solid #d6dfe1;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* CENTER ALIGNMENT */
+  justify-content: center; /* CENTERS CONTENT VERTICALLY */
+  text-align: center; /* CENTER ALIGNMENT */
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+  border-color: #e6eff2;
+  z-index: 2;
+}
+
+.product-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  margin: 0 auto 12px; /* Centers image inside the center-aligned card */
+  display: block;
+}
+
+.product-card h4 {
+  font-size: 15px;
+  margin: 8px 0 6px 0;
+  color: #0a2540;
+  text-align: center; /* Ensure center alignment matches */
+  line-height: 1.4;
+  width: 100%;
+}
+
+.price { 
+  display: flex; 
+  gap: 8px; 
+  align-items: center; 
+  justify-content: center; /* CENTER ALIGNED PRICE */
+  width: 100%;
+  margin-top: 6px; /* REMOVED 'auto' to sit right under title on all screens */
+  padding-bottom: 4px;
+}
+.price .current { color: #00bfa5; font-weight: 600; }
+.price del { color: #999; font-size: 13px; }
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #00bfa5;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+/* =====================
+   CARD HOVER OVERLAY
+===================== */
+.price-wrapper {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -45%; /* Hides the layer completely below the card */
+  height: 45%;  /* Covers 45% of the card as requested */
+  display: flex;
+  align-items: center; /* Centered Vertically */
+  justify-content: center; /* Centered Horizontally */
+  background: linear-gradient(to top, rgba(0, 191, 165, 0.95) 15%, rgba(0, 191, 165, 0.6) 60%, transparent 100%);
+  padding: 0 16px;
+  border-radius: 0 0 18px 18px;
+  transition: bottom 0.35s ease;
+  z-index: 10;
+}
+
+/* Show on hover */
+.product-card:hover .price-wrapper {
+  bottom: 0;
+}
+
+/* Add to cart / view button */
+.view-btn {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 999px;
+  background: #00bfa5;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* =================================
+   TABLET & MOBILE RESPONSIVE 
+================================= */
+
+/* Desktop/Large Tablet */
+@media (max-width: 992px) {
+  .trending-content { grid-template-columns: 1fr; }
+  
+  /* order: 2 pushes the banner to the bottom */
+  .promo-banner { 
+    order: 2; 
+    height: 950px; /* 🔥 Substantially increased height to give the tall image room to scale */
+    max-height: none; 
+    margin-top: 24px; 
+  } 
+
+  .promo-banner img {
+    object-position: center top; /* 🔥 Ensures the text logo at the top is always visible */
+  }
+
+  /* order: 1 brings the products to the top */
+  .product-grid { order: 1; grid-template-columns: repeat(3, 1fr); } 
+}
+
+/* Standard iPad (768px) */
+@media (max-width: 768px) {
+  .product-grid { 
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for iPad */
+    gap: 12px; /* Tighter gap so 3 cards fit elegantly */
+  }
+
+  .product-card {
+    padding: 16px 12px 14px;
+    min-height: 240px; /* Scaled down slightly */
+  }
+
+  .product-card img {
+    height: 100px; /* Scaled image down so it doesn't break boundaries */
+  }
+
+  .product-card h4 {
+    font-size: 13px; /* Slightly smaller to prevent nasty wrapping */
+  }
+
+  .price {
+    gap: 6px;
+  }
+
+  .price .current {
+    font-size: 14px;
+  }
+
+  .price del {
+    font-size: 12px;
+  }
+
+  .view-btn {
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .promo-banner {
+    height: 900px; /* 🔥 Explicit tall height for standard iPads */
+  }
+}
+
+/* Small Mobile Phones */
+@media (max-width: 576px) {
+  .trending-section { 
+    padding: 60px 16px 80px; 
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+  
+  .trending-header { 
+    flex-direction: column; 
+    gap: 20px; 
+    text-align: center; 
+    margin-bottom: 30px;
+  }
+
+  .trending-header h1 {
+    font-size: 26px;
+  }
+
+  .tabs { 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 12px 16px;
+    margin: 0;
+  }
+
+  .tabs li {
+    font-size: 14px;
+  }
+
+  .product-grid { 
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for phones */
+    gap: 10px; 
+  }
+
+  /* Redesigned Card for Mobile Center-Alignment */
+  .product-card {
+    height: auto;
+    padding: 16px 10px 20px; /* Adjusted for 2 columns */
+    border-radius: 16px;
+    min-height: 220px;
+  }
+
+  .badge {
+    top: 10px;
+    left: 10px;
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .product-card img {
+    max-width: 120px;
+    height: 80px;
+  }
+
+  .product-card h4 {
+    font-size: 12px;
+  }
+
+  .price {
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .price .current {
+    font-size: 13px;
+  }
+
+  .price del {
+    font-size: 11px;
+  }
+  
+  .price-wrapper {
+    padding: 0 8px;
+    border-radius: 0 0 16px 16px; /* Matches the mobile card border-radius */
+  }
+  
+  .view-btn {
+    height: 30px;
+    font-size: 10px;
+  }
+
+  /* Reduce Promo Banner Height specifically for Mobile */
+  .promo-banner {
+    height: 420px; /* 🔥 Bumped up slightly for mobile */
+    margin-top: 16px;
+  }
+
+  /* Restored Original Cloud Animation, with Fixed Position for Mobile */
+  .cloud-divider { 
+    height: 60px; 
+  }
+  
+  .cloud-track img { 
+    height: 40px; 
+  }
+  
+  /* Setting exact top/bottom to prevent the clouds from hiding out of bounds */
+  .cloud-top { 
+    top: 40px; 
+    transform: translateY(-100%);
+  }
+  
+  .cloud-bottom { 
+    bottom: 40px; 
+    transform: translateY(100%) rotate(180deg);
+  }
+}

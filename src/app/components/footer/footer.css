@@ -1,0 +1,272 @@
+.footer {
+  position: relative; /* THIS is critical */
+  background: url(/Images/footer_bg_1.jpg);
+  background-size: cover; /* Changed from 100% for better scaling */
+  background-repeat: no-repeat;
+  background-position: center;
+  color: #ffffff;
+}
+
+/* MAIN CONTAINER (hero aligned) */
+.footer-container {
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 60px 32px;
+  min-height: 55vh;
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 60px;
+}
+.baloon {
+  position: absolute;
+  right: 50px;           /* sticks to footer's right edge */
+  bottom: 40px;       /* adjust vertically */
+  z-index: 1;
+
+  width: auto;
+  background-color: transparent;
+}
+
+/* BRAND */
+.footer-brand .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 700;
+}
+@font-face {
+  font-family: "TTFont1";
+  src: url("/fonts/vag.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.footer-brand img {
+  width: 242px;
+}
+.footer-brand{
+  margin-top: 0;
+}
+.footer-brand .desc {
+  
+  margin: 18px 0 22px;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* SOCIALS */
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.socials a:hover {
+  background: #11bfa3;
+}
+
+/* INFO GRID */
+.footer-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 60px;
+}
+
+/* INFO CARD */
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ICON */
+.icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 20px;
+  color: #fff;
+}
+
+/* TEXT */
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.value {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+
+/* ===============================
+   RESPONSIVE - Optimized for iPad Air M2 (820px)
+================================ */
+@media (max-width: 1024px) {
+  .footer {
+    background-size: cover;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    height: auto;
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-brand .logo, .socials {
+    justify-content: center;
+  }
+
+  .footer-brand .desc {
+    max-width: 500px;
+  }
+
+  /* Keep 2 columns for iPad / iPad Air to avoid huge vertical lists */
+  .footer-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    gap: 30px;
+    text-align: left;
+  }
+
+  .baloon {
+    right: 30px;
+    bottom: 60px;
+    opacity: 0.6; /* Reduced opacity to prevent clashing with content */
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    /* Critical for mobile: Ensure background covers the full stacked height */
+    background-position: top center;
+  }
+
+  .footer-container {
+    padding: 50px 24px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  /* 1. Moves the contact info to the top on smaller mobile */
+  .footer-info-grid {
+    grid-template-columns: 1fr; /* Stack back to 1 column for phones */
+    order: 1;
+    width: 100%;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15); 
+    position: relative; 
+    z-index: 2;
+  }
+
+  /* 2. Moves the Brand description and socials to the bottom */
+  .footer-brand {
+    order: 2;
+    width: 100%;
+    position: relative; 
+    z-index: 2;
+  }
+
+  .footer-brand img {
+    width: 200px;
+  }
+
+  .footer-brand .desc {
+    font-size: 13px;
+    margin: 16px 0 24px;
+    line-height: 1.7;
+  }
+
+  .info-card {
+    gap: 16px;
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .title {
+    font-size: 13px;
+  }
+
+  .value {
+    font-size: 15px;
+  }
+
+  .baloon {
+    display: block; 
+    right: 20px;
+    bottom: 20px;
+    z-index: 0; 
+    pointer-events: none; 
+  }
+
+  .baloon img {
+    width: 70px; 
+    height: auto;
+  }
+}
+
+/* ===============================
+   FADE UP ANIMATION
+================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* stagger support */
+.fade-delay-1 { transition-delay: 0.1s; }
+.fade-delay-2 { transition-delay: 0.2s; }
+.fade-delay-3 { transition-delay: 0.3s; }
+.fade-delay-4 { transition-delay: 0.4s; }
+.fade-delay-5 { transition-delay: 0.5s; }

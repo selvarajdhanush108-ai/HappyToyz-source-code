@@ -1,0 +1,77 @@
+<section class="flash-sale-section">
+  <div class="flash-sale-container">
+
+    <!-- TITLE -->
+    <div class="flash-sale-header">
+      <h2 class="title">Flash Sale</h2>
+    </div>
+
+    <!-- SLIDER VIEWPORT -->
+    <div
+      class="slider-viewport"
+      (mouseenter)="onEnter()"
+      (mouseleave)="onLeave()"
+      (mousemove)="onMouseMove($event)"
+      (mousedown)="onMouseDown($event)"
+      (mouseup)="onMouseUp()"
+    >
+
+      <!-- SLIDER TRACK -->
+      <div
+        class="slider-track"
+        [style.transform]="'translateX(' + -translateX + 'px)'"
+        [style.transition]="isDragging ? 'none' : 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)'"
+      >
+
+        @for (product of loopProducts; track product.name + $index; let i = $index) {
+
+          <div class="flash-card" #cardRef>
+
+           
+            <!-- IMAGE -->
+            <img
+              [src]="product.img"
+              [alt]="product.name"
+              draggable="false"
+              (error)="handleImageError($event)"
+            />
+
+            <!-- PRODUCT NAME -->
+            <h4>{{ product.name }}</h4>
+
+            <!-- PRICE -->
+            <div class="price">
+              <span class="current">{{ product.price }}</span>
+              @if (product.oldPrice) {
+                <del>{{ product.oldPrice }}</del>
+              }
+            </div>
+
+            <!-- HOVER OVERLAY (BOTTOM PANEL) -->
+            <div class="price-wrapper">
+              <button class="view-btn">
+                <i class="fa-solid fa-circle-info"></i>
+                View Details
+              </button>
+            </div>
+            
+            
+
+          </div>
+        }
+
+      </div>
+
+      <!-- DRAG CURSOR -->
+      <div
+        class="drag-cursor"
+        [class.show]="showCursor"
+        [style.left.px]="cursorX"
+        [style.top.px]="cursorY"
+      >
+        ‹ DRAG ›
+      </div>
+
+    </div>
+  </div>
+</section>

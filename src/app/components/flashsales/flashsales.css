@@ -1,0 +1,475 @@
+/* =========================================
+   FLASH SALE SECTION
+========================================= */
+
+.flash-sale-section {
+  margin-top: -65px;
+  padding: 70px 0 90px;
+  background: #ffffff;
+}
+
+.flash-sale-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* TITLE */
+.title {
+  margin-left: 10px;
+  font-family: "FSFont1", sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 32px;
+  color: #0a2540;
+}
+
+/* =========================================
+   SLIDER
+========================================= */
+
+.slider-viewport {
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+}
+
+.slider-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================
+   FLASH CARD – FIXED PERFECT FIT
+========================================= */
+
+/*
+  REAL WIDTH CALCULATION:
+  1200px container
+- 96px padding
+= 1104px usable
+- 80px gaps (20px × 4)
+= 1024px / 5 = 204.8px
+*/
+
+.flash-card {
+  width: 222px;
+  flex-shrink: 0;
+  min-height: 280px; /* Desktop Height */
+  background: #ffffff;
+  border: 1px solid #e6eff2;
+  border-radius: 22px;
+
+  padding: 16px 16px 16px;
+  text-align: center;
+  position: relative;
+  font-family: "FSFont2";
+  overflow: hidden;
+  font-size: 8px;
+  letter-spacing: .5px;
+}
+
+/* IMAGE */
+.flash-card img {
+  width: 100px;
+  margin: 8px auto 12px;
+  display: block;
+  transition: transform 0.45s ease;
+  transform: scale(1.08);
+}
+
+/* Zoom OUT on hover */
+.flash-card:hover img {
+  transform: scale(0.95) translateY(-6px);
+}
+
+/* PRODUCT NAME */
+.flash-card h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: #0a2540;
+  line-height: 1.45;
+}
+
+/* PRICE */
+.price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.price .current {
+  color: #12c7a5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.price del {
+  font-size: 13px;
+  color: #9aa6ac;
+}
+
+/* =========================================
+   BADGES
+========================================= */
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+
+  background: #12c7a5;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+/* ===============================
+   CARD HOVER OVERLAY (BABYMART)
+================================ */
+
+/* Bottom mint panel */
+.price-wrapper {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -50%;
+  height: 50%;
+  display: flex;
+  align-items: center; /* Centered Vertically */
+  justify-content: center; /* Centered Horizontally */
+  background: linear-gradient(to top, #12c7a5 15%, transparent 100%);
+  padding: 0 16px; /* Removed bottom padding for perfect centering */
+  border-radius: 0 0 22px 22px;
+  transition: bottom 0.35s ease;
+}
+
+/* Show on hover */
+.flash-card:hover .price-wrapper {
+  bottom: 0;
+}
+
+/* Add to cart button */
+.view-btn {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 999px;
+  background: #12c7a5;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ===============================
+   RIGHT ICON STACK
+================================ */
+
+.card-actions {
+  position: absolute;
+  top: 16px;
+  right: -44px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: right 0.35s ease;
+}
+
+.flash-card:hover .card-actions {
+  right: 14px;
+}
+
+.card-actions button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e6eff2;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* =========================================
+   DRAG CURSOR (ROUNDED & SMOOTH)
+========================================= */
+
+.drag-cursor {
+  position: fixed;
+  width: 96px;
+  height: 96px;
+
+  background: #12c7a5;
+  color: #ffffff;
+
+  border-radius: 999px; /* smoother */
+  font-weight: 700;
+  font-size: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.65);
+  opacity: 0;
+
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  z-index: 9999;
+  cursor: ew-resize; /* Right-click drag feedback */
+}
+
+.drag-cursor.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Show drag only when hovering empty slider area */
+.slider-viewport:hover .drag-cursor {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.flash-card:hover .drag-cursor,
+.flash-card:hover {
+  cursor: default;
+}
+
+.flash-card:hover ~ .drag-cursor {
+  opacity: 0;
+}
+
+/* Hide drag when hovering CTA or icons */
+.view-btn:hover,
+.card-actions button:hover {
+  cursor: pointer;
+}
+
+.slider-viewport:hover:has(.view-btn:hover) .drag-cursor {
+  opacity: 0;
+  transition: ease-in-out 0.1s;
+}
+
+/* Disable text selection */
+.slider-viewport,
+.slider-viewport * {
+  user-select: none;
+}
+
+/* =========================================
+   TABLET – 3 CARDS
+========================================= */
+
+@media (max-width: 1024px) {
+  .slider-viewport {
+    overflow-x: auto;
+    cursor: grab;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding: 0;
+  }
+
+  .slider-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slider-track {
+    transform: none !important;
+    gap: 16px;
+  }
+
+  .flash-card {
+    /* 100% minus 2 gaps (32px) / 3 */
+    min-width: calc((100% - 32px) / 3);
+    max-width: calc((100% - 32px) / 3);
+    scroll-snap-align: start;
+    min-height: 260px; /* Reduced for Tablet */
+  }
+
+  .drag-cursor {
+    display: none !important;
+  }
+}
+
+/* =========================================
+   IPAD (768px) – 3 TIGHTLY PACKED CARDS
+========================================= */
+
+@media (max-width: 768px) {
+  .flash-sale-section {
+    margin-top: -20px;
+    padding: 40px 0 60px;
+  }
+
+  .flash-sale-container {
+    padding: 0 16px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 24px;
+    margin-left: 0; /* Overrides desktop offset for perfect centering */
+  }
+
+  .slider-track {
+    gap: 12px; /* Tighter gap for iPad view */
+  }
+
+  .flash-card {
+    /* 100% minus 2 gaps (24px) / 3 */
+    min-width: calc((100% - 24px) / 3);
+    max-width: calc((100% - 24px) / 3);
+    border-radius: 16px;
+    padding: 12px 10px;
+    text-align: center; 
+    min-height: 240px; 
+  }
+
+  .flash-card img {
+    width: 100%;
+    max-width: 80px; /* Scaled down slightly to fit 3 cards */
+    margin: 0 auto 10px;
+    display: block;
+  }
+
+  .flash-card h4 {
+    text-align: center;
+    font-size: 12px; /* Prevent awkward title wraps */
+    margin-bottom: 6px;
+  }
+
+  .price {
+    justify-content: center;
+    margin-left: 0;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+
+  .price .current {
+    font-size: 13px;
+  }
+
+  .price del {
+    font-size: 12px;
+  }
+  
+  .price-wrapper {
+    padding: 0 10px; 
+  }
+  
+  .view-btn {
+    height: 34px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   MOBILE – 2 CARDS
+========================================= */
+
+@media (max-width: 576px) {
+  .slider-track {
+    gap: 16px; /* Restore standard mobile gap */
+  }
+
+  .flash-card {
+    /* 100% minus 1 gap (16px) / 2 */
+    min-width: calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
+    padding: 12px 10px;
+    min-height: 220px; 
+  }
+
+  .flash-card img {
+    max-width: 100px; 
+  }
+
+  .flash-card h4 {
+    font-size: 14px;
+  }
+
+  .price {
+    gap: 8px;
+  }
+
+  .price .current {
+    font-size: 14px;
+  }
+
+  .price del {
+    font-size: 13px;
+  }
+  
+  .view-btn {
+    height: 38px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES (Adjusted for 2 columns)
+========================================= */
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 22px;
+  }
+
+  .flash-card {
+    padding: 10px 8px;
+    min-height: 220px; 
+  }
+
+  .flash-card img {
+    max-width: 80px;
+  }
+
+  .flash-card h4 {
+    font-size: 12px;
+  }
+
+  .price .current {
+    font-size: 13px;
+  }
+
+  .price del {
+    font-size: 12px;
+  }
+  
+  .view-btn {
+    height: 34px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   FONT
+========================================= */
+
+@font-face {
+  font-family: "FSFont1";
+  src: url("/fonts/VAG-Rounded-Bold.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FSFont2";
+  color: gray;
+  src: url("/fonts/VAGRounded-Thin.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}

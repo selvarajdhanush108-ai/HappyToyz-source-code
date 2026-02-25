@@ -1,0 +1,50 @@
+<footer class="footer">
+
+  <div class="footer-container fade-up" #fadeRoot>
+
+    <!-- BRAND / ABOUT -->
+    <div class="footer-brand fade-up fade-delay-1">
+      <div class="logo">
+        <img src="https://html.onertheme.com/babymart/assets/img/logo.svg" alt="HappyToys" />
+      </div>
+
+      <p class="desc fade-up fade-delay-2">
+        Phasellus ultricies aliquam volutpat ullamcorper laoreet neque,
+        a lacinia curabitur lacinia mollis
+      </p>
+
+      <div class="socials fade-up fade-delay-3">
+        <a><i class="fa-brands fa-facebook-f"></i></a>
+        <a><i class="fa-brands fa-twitter"></i></a>
+        <a><i class="fa-brands fa-linkedin-in"></i></a>
+        <a><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- INFO GRID -->
+    <div class="footer-info-grid">
+      @for (item of infos; track item.title; let i = $index) {
+        <div
+          class="info-card fade-up"
+          [style.transitionDelay]="(i * 0.12) + 's'"
+        >
+          <div class="icon" [style.background]="item.color">
+            <img [src]="item.icon" />
+          </div>
+
+          <div class="text">
+            <span class="title">{{ item.title }}</span>
+            <strong class="value">{{ item.value }}</strong>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- BALLOON -->
+    <div class="baloon fade-up fade-delay-5">
+      <img src="/Images/footer-shape1.png" alt="baloon" />
+    </div>
+
+  </div>
+
+</footer>

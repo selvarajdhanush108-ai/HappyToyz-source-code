@@ -1,0 +1,254 @@
+.age-section {
+  padding: 100px 40px;
+  text-align: center;
+  margin-top: -40px;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 0.8s ease;
+}
+h1 {
+  font-family: "FSFont1";
+  font-size: 36px;
+  color: #103741;
+  letter-spacing: .5px;
+}
+.age-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.subtitle {
+  font-family: "FSFont2";
+  font-size: 16px;
+  max-width: 620px;
+  margin: 14px auto 60px;
+  color: #6b7c85;
+}
+
+/* WRAPPER */
+.slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* VIEWPORT */
+.viewport {
+  width: 100%;
+  max-width: calc(170px * 5 + 40px * 4);
+  overflow: hidden;
+}
+
+/* TRACK */
+.track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 40px;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.track.no-transition {
+  transition: none;
+}
+
+/* CARD */
+.age-card {
+  min-width: 170px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+/* BLOB */
+.blob {
+  width: 170px;
+  height: 170px;
+  border-radius: 55% 45% 60% 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+.blob img {
+  width: 95px;
+  transform: scale(1.7);
+  transition: transform 0.4s ease;
+}
+
+/* TEXT */
+.age-card h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2a37;
+}
+
+/* ARROWS */
+.nav {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: #1dc9a0;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+  transform: translateY(-16px); /* Align perfectly with blob centers */
+}
+
+.nav.left {
+  left: -22px;
+}
+
+.nav.right {
+  right: -22px;
+}
+
+/* ========================================= */
+/* IPAD / TABLET (769px - 1024px) */
+/* ========================================= */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .viewport {
+    /* Limit max-width to exactly 3 items + gaps to match category layout */
+    max-width: calc(170px * 3 + 40px * 2);
+  }
+  
+  .age-card .blob {
+    /* Make perfectly round circles to match Shop by Category */
+    border-radius: 50%;
+  }
+}
+
+/* ========================================= */
+/* MOBILE (768px) – SWIPE MODE */
+/* ========================================= */
+@media (max-width: 768px) {
+  .age-section {
+    margin-top: 10px;
+    padding: 40px 0 60px;
+    overflow: hidden;
+  }
+
+  /* TITLE */
+  .age-section h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .age-section .subtitle {
+    text-align: center;
+    font-size: 15px;
+    padding: 0 16px;
+    margin-bottom: 40px;
+    color: #6b7c85;
+    line-height: 1.6;
+  }
+
+  /* Arrows hidden on small screens for swipe focus */
+  .age-section .nav {
+    display: none !important;
+  }
+
+  .slider-wrapper {
+    padding: 0 16px;
+  }
+
+  .viewport {
+    overflow-x: auto; /* Restored for manual/swipe scrolling */
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+
+  /* Hide scrollbar */
+  .viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .track {
+    display: flex;
+    gap: 16px;
+    transform: none !important; /* Disables JS-controlled sliding on iPad */
+  }
+
+  .age-card {
+    flex: 0 0 calc((100% - 16px) / 2);
+    min-width: calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
+    scroll-snap-align: start;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .age-card .blob {
+    width: 200px;
+    height: 180px;
+    border-radius: 43% 57% 61% 39% / 41% 52% 48% 59%;
+    margin: 0 auto 24px;
+  }
+
+  .age-card img {
+    width: 110px;
+    transform: scale(1.6);
+  }
+
+  .age-card h4 {
+    font-size: 18px;
+    margin-top: 10px;
+    font-weight: 700;
+    color: #103741;
+  }
+}
+
+/* ========================================= */
+/* MOBILE SWIPE MODE (1 CARD) */
+/* ========================================= */
+@media (max-width: 576px) {
+  .age-card {
+    flex: 0 0 100%;
+    min-width: 100%;
+    max-width: 100%;
+    scroll-snap-align: center;
+  }
+
+  .age-card .blob {
+    width: 260px;
+    height: 240px;
+  }
+
+  .age-card img {
+    width: 150px;
+  }
+  
+  .age-card h4 {
+    font-size: 20px;
+  }
+}
+
+/* FONTS */
+@font-face {
+  font-family: "FSFont1";
+  src: url("/fonts/VAG-Rounded-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "FSFont2";
+  color: gray;
+  src: url("/fonts/VAGRounded-Thin.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+h4{
+  font-family: "FSFont2";
+}

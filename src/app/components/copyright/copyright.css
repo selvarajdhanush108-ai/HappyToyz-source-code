@@ -1,0 +1,10 @@
+
+/* BOTTOM BAR */
+.footer-bottom {
+  letter-spacing: .5px;
+  font-family: "TTFont1";
+  background: #11bfa3;
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 10px;
+}

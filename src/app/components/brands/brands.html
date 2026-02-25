@@ -1,0 +1,20 @@
+<section class="brands-section">
+  <div class="brands-container">
+    <div class="brands-viewport">
+      <div
+        #track
+        class="brands-track"
+        [class.no-transition]="!transitionEnabled"
+        [style.transform]="transformStyle"
+      >
+
+        @for (brand of slides; track brand.name + $index) {
+          <div class="brand-item" #brandItem>
+            <img [src]="brand.img" [alt]="brand.name" />
+          </div>
+        }
+
+      </div>
+    </div>
+  </div>
+</section>

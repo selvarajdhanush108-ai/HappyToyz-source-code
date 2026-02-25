@@ -1,0 +1,132 @@
+/* =============================== */
+/* BRANDS SECTION */
+/* =============================== */
+
+.brands-section {
+  background: #ffffff;
+  padding: 40px 0;
+  margin-top: -50px;
+}
+
+.brands-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px; /* 👈 this centers visually */
+}
+
+/* VIEWPORT */
+.brands-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* TRACK */
+.brands-track {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* 🔥 IMPORTANT FIX */
+
+  gap: 30px;
+
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.brands-track.no-transition {
+  transition: none;
+}
+
+/* =============================== */
+/* 7 ITEMS FIXED WIDTH */
+/* =============================== */
+
+.brand-item {
+  flex: 0 0 130px; /* stable fixed width */
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0.95;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.brand-item img {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+}
+
+.brand-item:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* =============================== */
+/* TABLET */
+/* =============================== */
+
+@media (max-width: 1024px) {
+
+  .brands-container {
+    padding: 0 20px;
+  }
+
+  .brands-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .brands-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .brands-track {
+    gap: 20px;
+    transform: none !important; /* Disable JS transform for precise snapping */
+    padding-bottom: 10px; /* Room for natural scroll */
+  }
+
+  .brand-item {
+    /* Exactly 4 items per view (25% minus 3 gaps of 20px / 4) */
+    flex: 0 0 calc(25% - 15px);
+    max-width: calc(25% - 15px);
+    height: 60px; /* Scaled down height */
+    scroll-snap-align: start; /* 👈 Snap to start to avoid cuts */
+  }
+}
+
+/* =============================== */
+/* MOBILE */
+/* =============================== */
+
+@media (max-width: 768px) {
+
+  .brands-section {
+    padding: 50px 0 60px; /* Matched spacing to expansive white space in screenshot */
+    margin-top: 0; /* Reset negative margin for clean mobile stacking */
+  }
+
+  .brands-container {
+    padding: 0 16px;
+  }
+
+  .brands-track {
+    gap: 16px;
+  }
+
+  .brand-item {
+    /* Exactly 4 items per view (25% minus 3 gaps of 16px / 4) */
+    flex: 0 0 calc(25% - 12px); 
+    max-width: calc(25% - 12px);
+    height: 45px; /* Scaled down height for smaller icons */
+    scroll-snap-align: start; /* 👈 Changed from center to start to prevent cuts */
+  }
+  
+  .brand-item img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
